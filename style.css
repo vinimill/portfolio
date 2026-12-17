@@ -48,7 +48,7 @@ a:focus-visible {
 
 .profile {
   overflow: visible;
-  margin-bottom: 7px;
+  margin-bottom: 4px;
   background: var(--surface-raised);
   box-shadow: 0 3px 14px rgb(0 0 0 / 18%);
 }
@@ -278,11 +278,10 @@ a:focus-visible {
 }
 
 .content-section {
-  margin: 7px 8px;
+  margin: 5px 8px;
   padding: 28px 34px 32px;
   border-radius: 7px;
   background: var(--surface-raised);
-  box-shadow: 0 3px 14px rgb(0 0 0 / 18%);
   scroll-margin-top: 18px;
 }
 
