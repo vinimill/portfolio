@@ -132,15 +132,15 @@ a:focus-visible {
   background: #ed65a0;
 }
 
+.tab:focus-visible {
+  color: #fff;
+}
+
 .profile-country span {
   margin-left: 7px;
   color: var(--muted);
   font-size: 12px;
   line-height: 1;
-}
-
-.tab:focus-visible {
-  color: #fff;
 }
 
 .profile-cover {
@@ -262,12 +262,6 @@ a:focus-visible {
   line-height: 1.4;
 }
 
-.profile-stat:last-child {
-  margin-right: 0;
-  padding-right: 0;
-  border-right: 0;
-}
-
 .profile-stat strong {
   color: var(--ink);
   font-weight: 800;
@@ -331,49 +325,52 @@ a:focus-visible {
   min-width: 0;
   flex-direction: column;
   align-items: center;
-  padding: 16px 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--surface-raised);
+  padding: 8px 10px 4px;
   text-align: center;
-  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  transition: transform 180ms ease;
 }
 
 .medal-item:hover {
   transform: translateY(-3px);
-  border-color: var(--accent);
-  box-shadow: 0 6px 15px rgb(0 0 0 / 20%);
 }
 
 .medal-frame {
+  position: relative;
   display: grid;
-  width: 74px;
-  height: 74px;
+  width: 64px;
+  height: 64px;
   place-items: center;
-  border: 5px solid rgb(255 255 255 / 55%);
-  border-radius: 50%;
-  box-shadow: 0 0 0 2px currentColor, inset 0 0 0 1px rgb(255 255 255 / 35%);
+  clip-path: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0 50%);
+  filter: drop-shadow(0 3px 2px rgb(0 0 0 / 38%));
 }
 
-.medal-purple {
-  background: radial-gradient(circle at 34% 27%, #ffd1e4, #e85c9b 57%, #9b315e);
-  color: #f078aa;
+.medal-frame::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 6px;
+  clip-path: inherit;
+  background:
+    radial-gradient(circle at 32% 24%, rgb(255 255 255 / 88%), transparent 24%),
+    var(--medal-center);
 }
 
-.medal-lilac {
-  background: radial-gradient(circle at 34% 27%, #ffe0ed, #e98ab4 57%, #a34a70);
-  color: #f39fc1;
+.medal-silver {
+  --medal-center: linear-gradient(135deg, #d9dde3 0%, #949aa5 58%, #c6cad1 100%);
+  background: #f4f6f8;
 }
 
-.medal-plum {
-  background: radial-gradient(circle at 34% 27%, #f7c4da, #c45c88 57%, #74354f);
-  color: #d979a0;
+.medal-bronze {
+  --medal-center: linear-gradient(135deg, #d5a170 0%, #96592f 58%, #c88950 100%);
+  background: #f3dfc6;
 }
 
 .medal-glyph {
+  position: relative;
+  z-index: 1;
   color: #fff;
   font-family: var(--display);
-  font-size: 32px;
+  font-size: 25px;
   font-weight: 700;
   line-height: 1;
   text-shadow: 0 1px 3px rgb(31 18 24 / 35%);
@@ -641,7 +638,6 @@ a:focus-visible {
   .medal-frame {
     width: 58px;
     height: 58px;
-    border-width: 4px;
   }
 
   .medal-glyph {
